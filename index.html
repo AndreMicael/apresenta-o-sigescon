@@ -287,6 +287,12 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
 .car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 64px; height: 64px; border-radius: 50%; border: 0; background: #FFFFFFEE; color: var(--ink); font: 800 34px var(--font-display); display: grid; place-items: center; box-shadow: 0 10px 24px #0F172A40; z-index: 2; transition: transform .2s var(--ease); }
 .car-btn:hover { transform: translateY(-50%) scale(1.08); }
 .car-btn.prev { left: -32px; } .car-btn.next { right: -32px; }
+#carousel:fullscreen { width: 100vw; height: 100vh; background: #020617; display: flex; align-items: center; }
+#carousel:fullscreen .car-track { width: 100%; height: 100%; border-radius: 0; box-shadow: none; background: #020617; }
+#carousel:fullscreen .car-item { height: 100vh; }
+#carousel:fullscreen .car-item img { cursor: default; }
+#carousel:fullscreen .car-btn.prev { left: 24px; } #carousel:fullscreen .car-btn.next { right: 24px; }
+#carFull { cursor: zoom-in; }
 .car-dots { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
 .car-dots button { width: 14px; height: 14px; border-radius: 50%; border: 0; background: #CBD5E1; padding: 0; transition: width .3s var(--ease), background .3s; }
 .car-dots button.on { width: 40px; border-radius: 7px; background: var(--blue); }
@@ -745,7 +751,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
         <div class="carousel" id="carousel">
           <button class="car-btn prev" aria-label="Protótipo anterior">‹</button>
           <div class="car-track" id="carTrack">
-          <div class="car-item"><img class="zoomable" src="assets/figma/01-login.jpg" alt="Protótipo no Figma: Tela de login" loading="lazy"><span class="lbl">1/7 · Tela de login</span></div>
+          <div class="car-item"><img id="carFull" title="Clique para tela cheia" src="assets/figma/01-login.jpg" alt="Protótipo no Figma: Tela de login" loading="lazy"><span class="lbl">1/7 · Tela de login</span></div>
           <div class="car-item"><img class="zoomable" src="assets/figma/02-dashboard.jpg" alt="Protótipo no Figma: Dashboard por situação" loading="lazy"><span class="lbl">2/7 · Dashboard por situação</span></div>
           <div class="car-item"><img class="zoomable" src="assets/figma/03-contrato.jpg" alt="Protótipo no Figma: Gerenciamento do contrato com abas" loading="lazy"><span class="lbl">3/7 · Gerenciamento do contrato com abas</span></div>
           <div class="car-item"><img class="zoomable" src="assets/figma/04-consulta-contratos.jpg" alt="Protótipo no Figma: Consulta de contratos" loading="lazy"><span class="lbl">4/7 · Consulta de contratos</span></div>
@@ -1269,6 +1275,13 @@ lb.addEventListener('click', (e) => e.stopPropagation());
   track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
   document.querySelector('#carousel .prev').onclick = (e) => { e.stopPropagation(); go(cur() - 1); };
   document.querySelector('#carousel .next').onclick = (e) => { e.stopPropagation(); go(cur() + 1); };
+  // 1º item: carrossel em tela cheia; Esc sai (nativo)
+  const car = document.getElementById('carousel'), fs = () => document.fullscreenElement === car;
+  document.getElementById('carFull').addEventListener('click', (e) => { e.stopPropagation(); if (!fs()) car.requestFullscreen().then(() => go(0)).catch(() => {}); });
+  // em tela cheia, setas e roda mexem só no carrossel, não nos slides
+  window.addEventListener('keydown', (e) => { if (!fs()) return; e.stopImmediatePropagation(); if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') go(cur() + 1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(cur() - 1); }, true);
+  window.addEventListener('wheel', (e) => { if (fs()) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+  document.addEventListener('fullscreenchange', () => requestAnimationFrame(() => track.scrollTo({ left: cur() * track.clientWidth })));
   mark();
 })();
 
