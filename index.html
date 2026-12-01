@@ -1347,7 +1347,8 @@ function nReset() {
 }
 function nRun() {
   nReset(); document.getElementById('nRun').disabled = true; nSteps.classList.add('running');
-  const at = (ms, fn) => nTimers.push(setTimeout(fn, ms));
+  const N_SLOW = 2.5; // slide 12 mais lento para dar tempo de explicar
+  const at = (ms, fn) => nTimers.push(setTimeout(fn, ms * N_SLOW));
   at(0, () => { stepEls[0].classList.add('lit'); nOut.textContent = '06:00 · rotina iniciada (America/Cuiaba)'; });
   at(900, () => { stepEls[1].classList.add('lit'); nOut.textContent = 'Regras conferidas: 5 alertas encontrados';
     RECIPS.forEach(([n, r], k) => at(200 * k, () => { const d = document.createElement('div'); d.className = 'recip'; d.innerHTML = `<span>${n}</span><small>${r}</small>`; d.dataset.name = n; recipsEl.appendChild(d); })); });
@@ -1375,7 +1376,7 @@ function payRun() {
   const notas = [1, 2].map((k) => ({ liq: parse(document.getElementById('liq' + k).value), pag: parse(document.getElementById('pag' + k).value) }));
   const soma = notas.reduce((a, n) => a + n.pag, 0);
   const res = document.getElementById('payRes');
-  const mark = (i, ok) => setTimeout(() => { checkEls[i].classList.add(ok ? 'ok' : 'fail'); checkEls[i].querySelector('.res').textContent = ok ? '✓' : '✕'; }, 350 * i);
+  const mark = (i, ok) => setTimeout(() => { checkEls[i].classList.add(ok ? 'ok' : 'fail'); checkEls[i].querySelector('.res').textContent = ok ? '✓' : '✕'; }, 800 * i);
   const notaOk = notas.every((n) => Math.abs(n.pag - n.liq) <= TOL);
   mark(0, notaOk);
   if (!notaOk) { const bad = notas.findIndex((n) => Math.abs(n.pag - n.liq) > TOL) + 1;
@@ -1386,7 +1387,7 @@ function payRun() {
   mark(2, true); mark(3, true);
   const situacao = soma >= saldo - TOL ? 'paga' : 'parcialmente paga';
   executado += soma;
-  setTimeout(() => { res.innerHTML = `<b class="ok">Pagamento registrado.</b> Parcela <b>${situacao}</b> (${brl.format(soma)} de ${brl.format(saldo)}). Total executado do contrato: <b>${brl.format(executado)}</b>.`; }, 1300);
+  setTimeout(() => { res.innerHTML = `<b class="ok">Pagamento registrado.</b> Parcela <b>${situacao}</b> (${brl.format(soma)} de ${brl.format(saldo)}). Total executado do contrato: <b>${brl.format(executado)}</b>.`; }, 800 * checkEls.length + 400);
 }
 document.getElementById('payRun').onclick = payRun;
 document.getElementById('payErr').onclick = () => { document.getElementById('pag2').value = '3.750,00'; payRun(); };
@@ -1405,7 +1406,7 @@ function runFrom(i) {
   }
   pSteps[i].classList.add('run');
   dLog.textContent = ['Push recebido em ' + branch, 'Buscando variáveis no Infisical…', 'Gerando a imagem Docker…', 'Subindo o container…', 'Conferindo se a API respondeu…'][i];
-  dTimers.push(setTimeout(() => { pSteps[i].classList.remove('run'); pSteps[i].classList.add('done'); runFrom(i + 1); }, 900));
+  dTimers.push(setTimeout(() => { pSteps[i].classList.remove('run'); pSteps[i].classList.add('done'); runFrom(i + 1); }, 1800));
 }
 dRun.onclick = () => { dReset(); runFrom.approved = false; dRun.disabled = true; runFrom(0); };
 dApprove.onclick = () => { dApprove.hidden = true; runFrom.approved = true; runFrom(3); };
