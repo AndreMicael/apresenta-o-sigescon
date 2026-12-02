@@ -324,6 +324,42 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
 .code-thumb img { width: 210px; height: 150px; object-fit: cover; object-position: top left; }
 .code-thumb span { font-size: 22px; color: var(--muted); }
 
+/* === 12 CICLO / 13 FISCALIZACAO / 14 PERMISSOES === */
+.lc-steps { gap: 14px; }
+.step.lc { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; align-items: center; }
+.step.lc h4 { transition: color .3s; }
+.lc-steps.running .step.lc { opacity: .35; } .lc-steps .step.lc.lit { opacity: 1; }
+.step.lc.lit h4 { color: var(--blue); }
+.lc-card { min-height: 560px; }
+.lc-what { font-size: 30px; color: var(--ink); margin-top: 22px; min-height: 170px; line-height: 1.4; }
+.lc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 10px; }
+.lc-meta small { display: block; font: 700 17px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.lc-meta b { font-size: 26px; color: var(--ink); }
+.lc-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-tabs span { background: var(--blue); color: #fff; font: 700 18px var(--font-body); padding: 6px 14px; border-radius: 8px; }
+.fz-day { font: 700 26px var(--font-display); color: var(--blue); margin-top: 14px; }
+.fz-list { display: grid; gap: 12px; margin-top: 16px; }
+.fz-item { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: #fff; border-radius: 12px; padding: 14px 20px; border-left: 8px solid var(--green); transition: border-color .4s, background .4s; }
+.fz-item b { font-size: 24px; color: var(--ink); } .fz-item small { display: block; font-size: 19px; color: var(--muted); }
+.fz-item .st { display: block; margin-top: 4px; font: 700 20px var(--font-body); color: var(--green-dk); }
+.fz-item.warn { border-color: #F59E0B; } .fz-item.warn .st { color: #B45309; }
+.fz-item.occ { border-color: var(--red); background: #FEF2F2; } .fz-item.occ .st { color: var(--red); }
+.fz-item button { font: 700 18px var(--font-body); padding: 10px 16px; border-radius: 999px; border: 0; background: var(--tint); color: var(--blue); cursor: pointer; }
+.pm { display: grid; grid-template-columns: 520px 1fr; gap: 56px; }
+.pm-roles { display: grid; gap: 12px; align-content: start; }
+.pm-roles button { text-align: left; font: 700 28px var(--font-display); color: var(--ink); background: var(--tint); border: 0; border-radius: 14px; padding: 20px 26px; cursor: pointer; transition: background .25s, color .25s, transform .25s var(--ease); }
+.pm-roles button small { display: block; font: 400 20px var(--font-body); color: var(--muted); margin-top: 4px; }
+.pm-roles button.on { background: var(--blue); color: #fff; transform: translateX(10px); } .pm-roles button.on small { color: #DBEAFE; }
+.pm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.pm-grid div { background: #fff; border-radius: 12px; padding: 16px 18px; font: 700 22px var(--font-body); color: var(--ink); border-left: 8px solid #CBD5E1; transition: border-color .35s, opacity .35s; }
+.pm-grid div small { display: block; font-weight: 600; font-size: 18px; margin-top: 4px; color: var(--muted); }
+.pm-grid .e { border-color: var(--green); } .pm-grid .e small { color: var(--green-dk); }
+.pm-grid .v { border-color: var(--blue); } .pm-grid .v small { color: var(--blue); }
+.pm-grid .b { opacity: .4; }
+.pm-legend { display: flex; gap: 26px; margin-top: 20px; font-size: 20px; color: var(--muted); }
+.pm-legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; background: #CBD5E1; }
+.pm-legend .e::before { background: var(--green); } .pm-legend .v::before { background: var(--blue); }
+
 /* === 13 PAGAMENTO === */
 .pay { display: grid; grid-template-columns: 1fr 760px; gap: 56px; }
 .checks { position: relative; display: grid; gap: 20px; padding-left: 40px; border-left: 6px solid var(--green); border-radius: 6px; }
@@ -532,8 +568,8 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
     <button class="reveal d2" data-goto="4"><span class="n">2</span><span><span class="t">Objetivo</span><br><span class="s">Problema, proposta e objetivos</span></span><span class="go">Ir →</span></button>
     <button class="reveal d3" data-goto="7"><span class="n">3</span><span><span class="t">Abordagem técnica</span><br><span class="s">Fundamentação, tecnologias e metodologia</span></span><span class="go">Ir →</span></button>
     <button class="reveal d4" data-goto="10"><span class="n">4</span><span><span class="t">Atividades realizadas</span><br><span class="s">Planejamento, codificação e implantação</span></span><span class="go">Ir →</span></button>
-    <button class="reveal d5" data-goto="18"><span class="n">5</span><span><span class="t">Resultados alcançados</span><br><span class="s">Objetivo atingido e benefícios</span></span><span class="go">Ir →</span></button>
-    <button class="reveal d6" data-goto="19"><span class="n">6</span><span><span class="t">Considerações finais</span><br><span class="s">Competências e trabalhos futuros</span></span><span class="go">Ir →</span></button>
+    <button class="reveal d5" data-goto="20"><span class="n">5</span><span><span class="t">Resultados alcançados</span><br><span class="s">Objetivo atingido e benefícios</span></span><span class="go">Ir →</span></button>
+    <button class="reveal d6" data-goto="21"><span class="n">6</span><span><span class="t">Considerações finais</span><br><span class="s">Competências e trabalhos futuros</span></span><span class="go">Ir →</span></button>
   </nav>
   <div class="foot"><span></span><span class="pg">2</span></div>
 </section>
@@ -769,33 +805,67 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
   <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">11</span></div>
 </section>
 
-<!-- ============ 12 · NOTIFICAÇÕES ============ -->
-<section class="slide" data-title="Notificações">
+<!-- ============ 12 · CICLO DE VIDA ============ -->
+<section class="slide" data-title="Ciclo de vida">
   <div class="rail"></div>
-  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Como funcionam as notificações</h2><div class="rule"></div></header>
+  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">O ciclo de vida do contrato no sistema</h2><div class="rule"></div></header>
   <div class="body">
     <div class="notif">
-      <div class="steps" id="nSteps">
-        <div class="step reveal d1"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-cal"/></svg></span><div><h4>Agendamento</h4><p>node-cron dispara a rotina no fuso de Cuiabá</p></div></div>
-        <div class="step reveal d2"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-filter"/></svg></span><div><h4>Regras</h4><p>Vigência, saldo, fiscalização e eventos, com frequência por tipo</p></div></div>
-        <div class="step reveal d3"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-user"/></svg></span><div><h4>Destinatários</h4><p>Gestores e fiscais ativos, <b>sem duplicidade</b></p></div></div>
-        <div class="step reveal d4"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-mail"/></svg></span><div><h4>Envio</h4><p>E-mail pelo Nodemailer e aviso no painel do sistema</p></div></div>
-      </div>
+      <div class="steps lc-steps" id="lcSteps"><button class="step lc reveal d1" data-i="0"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-file"/></svg></span><div><h4>Cadastro</h4></div></button><button class="step lc reveal d2" data-i="1"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-cal"/></svg></span><div><h4>Vigência</h4></div></button><button class="step lc reveal d3" data-i="2"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-clipcheck"/></svg></span><div><h4>Fiscalização</h4></div></button><button class="step lc reveal d4" data-i="3"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-coin"/></svg></span><div><h4>Pagamento</h4></div></button><button class="step lc reveal d5" data-i="4"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-award"/></svg></span><div><h4>Encerramento</h4></div></button></div>
       <div class="reveal d3">
-        <div class="sim">
-          <h4>Simulação da rotina <span class="tag-fict">dados fictícios</span></h4>
-          <div class="recips" id="recips"></div>
-          <div class="out" id="nOut"></div>
-          <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">
-            <button class="btn" id="nRun">Executar rotina</button>
-            <button class="btn ghost" id="nReset">Reiniciar</button>
-          </div>
+        <div class="sim lc-card">
+          <h4><span id="lcTitle">Clique em uma etapa</span> <span class="tag-fict" id="lcNum"></span></h4>
+          <p class="lc-what" id="lcWhat">Cada etapa do contrato acontece em uma área própria do SIGESCON.</p>
+          <div class="lc-meta"><div><small>Abas do sistema</small><div class="lc-tabs" id="lcTabs"></div></div><div><small>Quem atua</small><b id="lcWho">—</b></div></div>
+          <div style="display:flex;gap:14px;margin-top:26px;flex-wrap:wrap"><button class="btn" id="lcRun">Percorrer o ciclo</button><button class="btn ghost" id="lcReset">Reiniciar</button></div>
         </div>
-        <div class="code-thumb"><img class="zoomable" src="assets/codigo-notificacoes.jpg" alt="Deduplicação das notificações antes do envio"><span>Deduplicação das notificações antes do envio · clique para ampliar</span></div>
       </div>
     </div>
   </div>
   <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">12</span></div>
+</section>
+
+<!-- ============ 13 · FISCALIZAÇÃO ============ -->
+<section class="slide" data-title="Fiscalização">
+  <div class="rail"></div>
+  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Fiscalização e ocorrências</h2><div class="rule"></div></header>
+  <div class="body">
+    <div class="notif">
+      <div class="steps">
+        <div class="step reveal d1"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-clipcheck"/></svg></span><div><h4>Itens de fiscalização</h4><p>Cada contrato define o que será vistoriado</p></div></div>
+        <div class="step reveal d2"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-cal"/></svg></span><div><h4>Periodicidade</h4><p>Mensal, trimestral ou semestral, por item</p></div></div>
+        <div class="step reveal d3"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-alert"/></svg></span><div><h4>Ocorrência</h4><p>Passou do limite sem registro, <b>vira ocorrência</b></p></div></div>
+      </div>
+      <div class="reveal d3">
+        <div class="sim">
+          <h4>Calendário do fiscal <span class="tag-fict">dados fictícios</span></h4>
+          <div class="fz-day" id="fzDay"></div>
+          <div class="fz-list" id="fzList"></div>
+          <div style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap"><button class="btn" id="fzNext">Avançar 15 dias</button><button class="btn ghost" id="fzReset">Reiniciar</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">13</span></div>
+</section>
+
+<!-- ============ 14 · PERMISSÕES ============ -->
+<section class="slide" data-title="Permissões">
+  <div class="rail"></div>
+  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Perfis e permissões de acesso</h2><div class="rule"></div></header>
+  <div class="body">
+    <div class="pm">
+      <div class="pm-roles reveal d1" id="pmRoles"></div>
+      <div class="reveal d2">
+        <div class="sim">
+          <h4><span id="pmTitle">Escolha um perfil</span> <span class="tag-fict">exemplo ilustrativo</span></h4>
+          <div class="pm-grid" id="pmGrid"></div>
+          <div class="pm-legend"><span class="e">Edita</span><span class="v">Só visualiza</span><span class="b">Sem acesso</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">14</span></div>
 </section>
 
 <!-- ============ 13 · PAGAMENTO ============ -->
@@ -829,7 +899,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">13</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">15</span></div>
 </section>
 
 <!-- ============ 14 · DEPLOY ============ -->
@@ -858,7 +928,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
     <div><div class="v">3</div><div class="l">ambientes isolados</div></div>
     <div><div class="v">1</div><div class="l">aprovação manual antes da produção</div></div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">14</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">16</span></div>
 </section>
 
 <!-- ============ 15 · VALIDAÇÃO ============ -->
@@ -882,7 +952,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </ul>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">15</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">17</span></div>
 </section>
 
 <!-- ============ 16 · DIFICULDADES ============ -->
@@ -898,7 +968,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <div class="diff-row"><div class="p"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-alert"/></svg><span>Domínio com regras administrativas e legais pouco conhecidas</span></div><div class="s hidden" tabindex="0" role="button"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-check"/></svg><span class="txt">Apoio do setor de contratos e revisão contínua das funcionalidades</span></div></div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">16</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">18</span></div>
 </section>
 
 <!-- ============ 17 · ENCERRAMENTO ============ -->
@@ -929,7 +999,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">17</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">19</span></div>
 </section>
 
 <!-- ============ 18 · RESULTADOS ============ -->
@@ -964,7 +1034,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">18</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">20</span></div>
 </section>
 
 <!-- ============ 19 · CONSIDERAÇÕES ============ -->
@@ -980,7 +1050,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
         <ul><li>Comunicação com a equipe e o setor usuário</li><li>Organização para as entregas das sprints</li><li>Trabalho em equipe com divisão de tarefas</li><li>Adaptabilidade às mudanças de requisitos</li><li>Iniciativa na solução de falhas</li></ul></div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">19</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">21</span></div>
 </section>
 
 <!-- ============ 20 · TRABALHOS FUTUROS ============ -->
@@ -995,7 +1065,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <div class="fcard reveal d4"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-chart"/></svg></span><h4>Acompanhamento do uso</h4><p>Concluir o cadastro dos contratos e ajustar com o uso real</p></div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">20</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">22</span></div>
 </section>
 
 <!-- ============ 21 · REFERÊNCIAS ============ -->
@@ -1009,7 +1079,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <p class="reveal d3">SCHWABER, Ken; SUTHERLAND, Jeff. <b>O Guia do Scrum</b>. Scrum Guides, 2020.</p>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">21</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">23</span></div>
 </section>
 
 <!-- ============ 22 · OBRIGADO ============ -->
@@ -1314,7 +1384,7 @@ function countUp(el, to, ms = 1100) {
   requestAnimationFrame(tick);
 }
 deck.on(7, () => document.querySelectorAll('[data-count]').forEach((el) => countUp(el, +el.dataset.count)));
-deck.on(17, () => countUp(document.getElementById('moneyCount'), 80, 1400));
+deck.on(19, () => countUp(document.getElementById('moneyCount'), 80, 1400));
 
 /* === 09: Scrum steps === */
 const chevs = [...document.querySelectorAll('#chevs .chev')], chevD = [...document.querySelectorAll('#chevDesc div')];
@@ -1329,38 +1399,77 @@ function setTimeline(i) {
 ms.forEach((m, i) => m.addEventListener('click', () => setTimeline(i)));
 deck.on(9, () => { setTimeline(0); let i = 0; clearInterval(window.__tl); window.__tl = setInterval(() => { i++; if (i >= ms.length || deck.current !== 9) return clearInterval(window.__tl); setTimeline(i); }, 450); });
 
-/* === 12: notification routine simulation (fictitious data) === */
-const RECIPS = [
-  ['Ana Souza', 'gestora · vigência a 180 dias'],
-  ['Bruno Lima', 'fiscal · fiscalização pendente'],
-  ['Ana Souza', 'gestora · saldo abaixo do limite'],
-  ['Carla Dias', 'fiscal suplente · evento agendado'],
-  ['Bruno Lima', 'fiscal · vigência a 180 dias'],
+/* === 12: contract lifecycle (click a stage or walk through) === */
+const LC = [
+  ['Cadastro', 'O gestor registra o contrato, a contratada, o valor e a vigência. A partir daqui o contrato passa a ser acompanhado pelo sistema.', ['Cadastro', 'Partes', 'Localidades'], 'Gestor do contrato'],
+  ['Vigência', 'Prazos, etapas e eventos ficam visíveis no painel. Perto do vencimento, gestores e fiscais recebem alerta automático por e-mail e no painel.', ['Eventos', 'Etapas'], 'Gestor e fiscais'],
+  ['Fiscalização', 'O fiscal registra as vistorias de cada item. Se um item passa do limite sem registro, o sistema gera uma ocorrência.', ['Fiscalização', 'Ocorrências'], 'Fiscal do contrato'],
+  ['Pagamento', 'Notas fiscais, liquidação e pagamento são conferidos contra o saldo antes de serem registrados.', ['Financeiro'], 'Setor financeiro'],
+  ['Encerramento', 'Fim da vigência: documentos e relatórios ficam guardados e o histórico completo continua disponível para consulta e auditoria.', ['Relatórios', 'Anexos'], 'Gestor e auditoria'],
 ];
-const recipsEl = document.getElementById('recips'), nOut = document.getElementById('nOut'), nSteps = document.getElementById('nSteps');
-const stepEls = [...nSteps.querySelectorAll('.step')];
-let nTimers = [];
-function nReset() {
-  nTimers.forEach(clearTimeout); nTimers = [];
-  recipsEl.innerHTML = ''; nOut.textContent = ''; nSteps.classList.remove('running'); stepEls.forEach((s) => s.classList.remove('lit'));
-  document.getElementById('nRun').disabled = false;
+const lcSteps = document.getElementById('lcSteps'), lcEls = [...lcSteps.querySelectorAll('.step')];
+let lcTimer = 0;
+function lcShow(i) {
+  const [t, what, tabs, who] = LC[i];
+  lcSteps.classList.add('running'); lcEls.forEach((el, k) => el.classList.toggle('lit', k === i));
+  document.getElementById('lcTitle').textContent = t; document.getElementById('lcNum').textContent = `etapa ${i + 1} de ${LC.length}`;
+  document.getElementById('lcWhat').textContent = what; document.getElementById('lcWho').textContent = who;
+  document.getElementById('lcTabs').innerHTML = tabs.map((x) => `<span>${x}</span>`).join('');
 }
-function nRun() {
-  nReset(); document.getElementById('nRun').disabled = true; nSteps.classList.add('running');
-  const N_SLOW = 2.5; // slide 12 mais lento para dar tempo de explicar
-  const at = (ms, fn) => nTimers.push(setTimeout(fn, ms * N_SLOW));
-  at(0, () => { stepEls[0].classList.add('lit'); nOut.textContent = '06:00 · rotina iniciada (America/Cuiaba)'; });
-  at(900, () => { stepEls[1].classList.add('lit'); nOut.textContent = 'Regras conferidas: 5 alertas encontrados';
-    RECIPS.forEach(([n, r], k) => at(200 * k, () => { const d = document.createElement('div'); d.className = 'recip'; d.innerHTML = `<span>${n}</span><small>${r}</small>`; d.dataset.name = n; recipsEl.appendChild(d); })); });
-  at(2400, () => { stepEls[2].classList.add('lit'); const seen = new Set();
-    [...recipsEl.children].forEach((d) => { if (seen.has(d.dataset.name)) d.classList.add('dup'); seen.add(d.dataset.name); });
-    nOut.textContent = 'Duplicados encontrados: 2'; });
-  at(3500, () => { recipsEl.querySelectorAll('.dup').forEach((d) => d.classList.add('gone')); });
-  at(4200, () => { stepEls[3].classList.add('lit'); const n = recipsEl.querySelectorAll('.recip:not(.dup)').length;
-    nOut.textContent = `✓ ${n} e-mails enviados e ${n} avisos no painel, sem duplicidade`; });
+function lcReset() {
+  clearInterval(lcTimer); lcSteps.classList.remove('running'); lcEls.forEach((el) => el.classList.remove('lit'));
+  document.getElementById('lcTitle').textContent = 'Clique em uma etapa'; document.getElementById('lcNum').textContent = '';
+  document.getElementById('lcWhat').textContent = 'Cada etapa do contrato acontece em uma área própria do SIGESCON.';
+  document.getElementById('lcWho').textContent = '—'; document.getElementById('lcTabs').innerHTML = '';
 }
-document.getElementById('nRun').onclick = nRun;
-document.getElementById('nReset').onclick = nReset;
+lcEls.forEach((el, i) => el.addEventListener('click', (e) => { e.stopPropagation(); clearInterval(lcTimer); lcShow(i); }));
+document.getElementById('lcRun').onclick = () => { let i = 0; clearInterval(lcTimer); lcShow(0);
+  lcTimer = setInterval(() => { if (++i >= LC.length || deck.current !== 11) return clearInterval(lcTimer); lcShow(i); }, 5000); };
+document.getElementById('lcReset').onclick = lcReset;
+
+/* === 13: inspection calendar (fictitious data) === */
+// [nome, periodicidade, dias entre vistorias, limite em dias após o vencimento para virar ocorrência (0 = sem limite)]
+const FZ = [['Prestação de Serviços', 'Mensal', 30, 30], ['Entrega de Relatórios Fiscais', 'Trimestral', 90, 0], ['Vistoria de Qualidade', 'Semestral', 180, 15]];
+const FZ_START = [0, -60, -150]; // dia da última vistoria de cada item
+let fzDay = 0, fzLast = [...FZ_START];
+const fzBase = new Date(2026, 0, 5);
+const fzDate = (d) => new Date(fzBase.getTime() + d * 864e5).toLocaleDateString('pt-BR');
+function fzRender() {
+  document.getElementById('fzDay').textContent = `Hoje: ${fzDate(fzDay)}`;
+  document.getElementById('fzList').innerHTML = FZ.map(([n, per, days, lim], k) => {
+    const due = fzLast[k] + days, late = fzDay - due;
+    let cls = '', st = `próxima em ${fzDate(due)}`;
+    if (lim && late > lim) { cls = 'occ'; st = 'Ocorrência gerada'; }
+    else if (late >= 0) { cls = 'warn'; st = lim ? `atrasada · ${lim - late} dias até ocorrência` : 'atrasada'; }
+    else if (-late <= 15) { cls = 'warn'; st = `vence em ${-late} dias`; }
+    return `<div class="fz-item ${cls}"><div><b>${n}</b><small>${per}${lim ? ` · limite ${lim} dias` : ' · sem limite'}</small><span class="st">${st}</span></div><button data-k="${k}">Registrar vistoria</button></div>`;
+  }).join('');
+}
+document.getElementById('fzList').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); fzLast[+b.dataset.k] = fzDay; fzRender(); });
+document.getElementById('fzNext').onclick = () => { fzDay += 15; fzRender(); };
+document.getElementById('fzReset').onclick = () => { fzDay = 0; fzLast = [...FZ_START]; fzRender(); };
+fzRender();
+
+/* === 14: profiles and permissions (illustrative) === */
+const PM_TABS = ['Cadastro', 'Partes', 'Eventos', 'Anexos', 'Fiscalização', 'Ocorrências', 'Financeiro', 'Relatórios', 'Configuração'];
+// e = edita, v = só visualiza, b = sem acesso (na ordem de PM_TABS)
+const PM = [
+  ['Acesso Master', 'Administração do sistema', 'eeeeeeeee'],
+  ['Gestor de Contratos', 'Responsável pelo contrato', 'eeeevvvvb'],
+  ['Fiscal', 'Vistorias do contrato', 'vvvveevvb'],
+  ['Financeiro', 'Notas e pagamentos', 'vvvvvvevb'],
+  ['Auditoria', 'Consulta de todo o histórico', 'vvvvvvvvb'],
+  ['Visualização', 'Somente leitura', 'vvbbvbbbb'],
+];
+const PM_LBL = { e: 'edita', v: 'visualiza', b: 'sem acesso' };
+const pmRoles = document.getElementById('pmRoles');
+function pmShow(i) {
+  [...pmRoles.children].forEach((b, k) => b.classList.toggle('on', k === i));
+  document.getElementById('pmTitle').textContent = PM[i][0];
+  document.getElementById('pmGrid').innerHTML = PM_TABS.map((t, k) => { const c = PM[i][2][k]; return `<div class="${c}">${t}<small>${PM_LBL[c]}</small></div>`; }).join('');
+}
+PM.forEach(([n, d], i) => { const b = document.createElement('button'); b.innerHTML = `${n}<small>${d}</small>`; b.onclick = (e) => { e.stopPropagation(); pmShow(i); }; pmRoles.appendChild(b); });
+pmShow(1);
 
 /* === 13: payment validation simulator (fictitious values) === */
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
