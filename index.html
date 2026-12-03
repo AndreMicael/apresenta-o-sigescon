@@ -292,6 +292,8 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
 #carousel:fullscreen .car-item img { cursor: default; }
 #carousel:fullscreen .car-btn.prev { left: 24px; } #carousel:fullscreen .car-btn.next { right: 24px; }
 #carFull { cursor: zoom-in; }
+.car-close { display: none; }
+#carousel:fullscreen .car-close { display: grid; place-items: center; position: absolute; top: 24px; right: 24px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFFEE; color: var(--ink); font: 700 20px var(--font-body); cursor: pointer; box-shadow: 0 10px 24px #0F172A40; }
 .car-dots { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
 .car-dots button { width: 14px; height: 14px; border-radius: 50%; border: 0; background: #CBD5E1; padding: 0; transition: width .3s var(--ease), background .3s; }
 .car-dots button.on { width: 40px; border-radius: 7px; background: var(--blue); }
@@ -416,6 +418,8 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
 .env h3 svg { width: 40px; height: 40px; }
 .env p { font-size: 27px; opacity: .92; }
 .env.dev { background: var(--ink); } .env.hom { background: var(--blue); } .env.prod { background: var(--green); }
+.vi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+.vi-grid .changes { margin-top: 0; }
 .changes { margin-top: 40px; background: var(--tint); border-radius: 18px; padding: 36px 44px; }
 .changes h3 { font: 700 36px var(--font-display); color: var(--ink); }
 .changes li { list-style: none; display: flex; gap: 18px; align-items: center; font-size: 30px; margin-top: 18px; }
@@ -589,10 +593,10 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
   <nav class="agenda" aria-label="Agenda">
     <button class="reveal d1" data-goto="3"><span class="n">1</span><span><span class="t">Empresa do projeto</span><br><span class="s">Desenvolve MT, missão e setor usuário</span></span><span class="go">Ir →</span></button>
     <button class="reveal d2" data-goto="4"><span class="n">2</span><span><span class="t">Objetivo</span><br><span class="s">Problema, proposta e objetivos</span></span><span class="go">Ir →</span></button>
-    <button class="reveal d3" data-goto="7"><span class="n">3</span><span><span class="t">Abordagem técnica</span><br><span class="s">Fundamentação, tecnologias e metodologia</span></span><span class="go">Ir →</span></button>
-    <button class="reveal d4" data-goto="10"><span class="n">4</span><span><span class="t">Atividades realizadas</span><br><span class="s">Planejamento, codificação e implantação</span></span><span class="go">Ir →</span></button>
-    <button class="reveal d5" data-goto="17"><span class="n">5</span><span><span class="t">Resultados alcançados</span><br><span class="s">Objetivo atingido e benefícios</span></span><span class="go">Ir →</span></button>
-    <button class="reveal d6" data-goto="18"><span class="n">6</span><span><span class="t">Considerações finais</span><br><span class="s">Conclusão e lições do projeto</span></span><span class="go">Ir →</span></button>
+    <button class="reveal d3" data-goto="6"><span class="n">3</span><span><span class="t">Abordagem técnica</span><br><span class="s">Fundamentação, tecnologias e metodologia</span></span><span class="go">Ir →</span></button>
+    <button class="reveal d4" data-goto="9"><span class="n">4</span><span><span class="t">Atividades realizadas</span><br><span class="s">Planejamento, codificação e implantação</span></span><span class="go">Ir →</span></button>
+    <button class="reveal d5" data-goto="14"><span class="n">5</span><span><span class="t">Resultados alcançados</span><br><span class="s">Objetivo atingido e benefícios</span></span><span class="go">Ir →</span></button>
+    <button class="reveal d6" data-goto="15"><span class="n">6</span><span><span class="t">Considerações finais</span><br><span class="s">Conclusão e lições do projeto</span></span><span class="go">Ir →</span></button>
   </nav>
   <div class="foot"><span></span><span class="pg">2</span></div>
 </section>
@@ -643,18 +647,6 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
   <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">4</span></div>
 </section>
 
-<!-- ============ 05 · TRANSFORMAÇÃO ============ -->
-<section class="slide dark" data-title="Transformação">
-  <header class="head"><div class="kicker">2 · Objetivo</div><h2 class="title">Transformação proposta: o SIGESCON</h2><div class="rule"></div></header>
-   <div class="pillars" id="pillars">
-    <button class="pillar reveal d2"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-stack"/></svg></span><h3>Centralizar</h3><p>Contrato, partes, documentos, períodos e responsáveis em um só lugar</p></button>
-    <button class="pillar reveal d3"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-eye"/></svg></span><h3>Acompanhar</h3><p>Fiscalização, parcelas, notas fiscais, pagamentos, aditivos e saldo</p></button>
-    <button class="pillar reveal d4"><span class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-bell"/></svg></span><h3>Alertar</h3><p>Avisos no sistema e por e-mail antes que um prazo seja perdido</p></button>
-  </div>
-  <div class="foot"><span></span><span class="pg">5</span></div>
-</section>
-
-<!-- ============ 06 · OBJETIVOS ============ -->
 <section class="slide" data-title="Objetivos">
   <div class="rail"></div>
   <header class="head"><div class="kicker">2 · Objetivo</div><h2 class="title">Objetivos do projeto</h2><div class="rule"></div></header>
@@ -677,7 +669,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">6</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">5</span></div>
 </section>
 
 <!-- ============ 07 · FUNDAMENTAÇÃO ============ -->
@@ -690,7 +682,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
         <div class="concept reveal d1"><h3>Engenharia de software</h3><p>Ciclos incrementais de análise, codificação, teste e entrega (PRESSMAN; MAXIM, 2021)</p></div>
         <div class="concept reveal d2"><h3>Scrum</h3><p>Backlog, sprints, revisão e retrospectiva (SCHWABER; SUTHERLAND, 2020)</p></div>
         <div class="concept reveal d3"><h3>Separação de responsabilidades</h3><p>Interface, regras de negócio e dados em camadas distintas</p></div>
-        <div class="concept reveal d4"><h3>Modelagem relacional</h3><p>Contrato ligado a partes, períodos, parcelas, eventos e documentos</p></div>
+        <div class="concept reveal d4"><h3>Modelagem relacional</h3><p>Tabelas e relacionamentos para representar os vínculos do contrato</p></div>
       </div>
       <div class="reveal d2">
         <div class="cmp-toggle" role="group" aria-label="Destacar coluna">
@@ -699,7 +691,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
         <table class="cmp" id="cmp">
           <thead><tr><th>Critério</th><th>ContratosGov</th><th>SIGESCON</th></tr></thead>
           <tbody>
-            <tr><td>Custo</td><td>Cerca de R$ 80 mil por ano</td><td>Sem licença</td></tr>
+            <tr><td>Custo</td><td>Licença paga</td><td>Sem licença</td></tr>
             <tr><td>Regras de negócio</td><td>Definidas pelo fornecedor</td><td>Ajustadas pela equipe interna</td></tr>
             <tr><td>Alertas e permissões</td><td>Padrão da ferramenta</td><td>Sob medida para o setor</td></tr>
             <tr><td>Atualizações</td><td>Ritmo do fornecedor</td><td>Esteira própria, por ambiente</td></tr>
@@ -709,7 +701,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">7</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">6</span></div>
 </section>
 
 <!-- ============ 08 · TECNOLOGIAS ============ -->
@@ -731,7 +723,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <div><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-github"/></svg><b>GitHub Actions</b><span>deploy automático</span></div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">8</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">7</span></div>
 </section>
 
 <!-- ============ 09 · METODOLOGIA ============ -->
@@ -757,7 +749,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">9</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">8</span></div>
 </section>
 
 <!-- ============ 10 · LINHA DO TEMPO ============ -->
@@ -774,9 +766,9 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <button class="ms"><span class="date">JUL–AGO</span><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-shield"/></svg></span><span class="t">Acesso e deploy</span><span class="d">Permissões, relatórios e três ambientes</span></button>
       <button class="ms last"><span class="date">21/08</span><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-check"/></svg></span><span class="t">Produção</span><span class="d">Sistema em operação</span></button>
     </div>
-    <div class="period reveal d2"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-cal"/></svg>De fevereiro a setembro de 2026 · sprints de três semanas · desenvolvimento incremental em equipe</div>
+    <div class="period reveal d2"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-cal"/></svg>De janeiro a agosto de 2026 · sprints de três semanas · desenvolvimento incremental em equipe</div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">10</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">9</span></div>
 </section>
 
 <!-- ============ 11 · ANÁLISE ============ -->
@@ -796,6 +788,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
       <figure class="reveal d3">
         <div class="carousel" id="carousel">
+          <button class="car-close" id="carClose" aria-label="Fechar tela cheia">✕</button>
           <button class="car-btn prev" aria-label="Protótipo anterior">‹</button>
           <div class="car-track" id="carTrack">
           <div class="car-item"><img id="carFull" title="Clique para tela cheia" src="assets/figma/01-login.jpg" alt="Protótipo no Figma: Tela de login" loading="lazy"><span class="lbl">1/7 · Tela de login</span></div>
@@ -813,7 +806,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </figure>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">11</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">10</span></div>
 </section>
 
 <!-- ============ 12 · CICLO DE VIDA ============ -->
@@ -832,29 +825,10 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">12</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">11</span></div>
 </section>
 
 <!-- ============ 13 · FISCALIZAÇÃO ============ -->
-<section class="slide" data-title="Permissões">
-  <div class="rail"></div>
-  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Grupos e permissões de acesso</h2><div class="rule"></div></header>
-  <div class="body">
-    <div class="pm">
-      <div class="pm-roles reveal d1" id="pmRoles"></div>
-      <div class="reveal d2">
-        <div class="sim">
-          <h3><span id="pmTitle">Escolha um perfil</span> <span class="tag-fict">exemplo ilustrativo</span></h3>
-          <div class="pm-grid" id="pmGrid"></div>
-          <div class="pm-legend"><span class="e">Edita</span><span class="v">Só visualiza</span><span class="b">Sem acesso</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">13</span></div>
-</section>
-
-<!-- ============ 13 · PAGAMENTO ============ -->
 <section class="slide" data-title="Deploy">
   <div class="rail"></div>
   <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Do código ao servidor</h2><div class="rule"></div></header>
@@ -875,13 +849,13 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <span class="runlog" id="dLog"></span>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">14</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">12</span></div>
 </section>
 
 <!-- ============ 15 · VALIDAÇÃO ============ -->
 <section class="slide" data-title="Validação">
   <div class="rail"></div>
-  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Validação das entregas</h2><div class="rule"></div></header>
+  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Validação e implantação</h2><div class="rule"></div></header>
   <div class="body">
     <div class="envs">
       <div class="env dev reveal d1"><h3><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-desktop"/></svg>Desenvolvimento</h3><p>A equipe confere cada tarefa integrada na branch dev</p></div>
@@ -890,48 +864,27 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <div class="arrow-r reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="env prod reveal d3"><h3><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-check"/></svg>Produção</h3><p>Só entra o que foi aprovado, tarefa por tarefa</p></div>
     </div>
-    <div class="changes reveal d4">
-      <h3>O que a validação mudou no sistema</h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-cal"/></svg>Tela de eventos reformulada após a primeira versão ser considerada difícil de usar</li>
-        <li><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-coin"/></svg>Saldo passou a considerar a soma dos períodos do contrato</li>
-      </ul>
+    <div class="vi-grid">
+      <div class="changes reveal d4">
+        <h3>O que a validação mudou</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-cal"/></svg>Tela de eventos reformulada para ficar mais fácil de usar</li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-coin"/></svg>Saldo passou a considerar a soma dos períodos do contrato</li>
+        </ul>
+      </div>
+      <div class="changes reveal d5">
+        <h3>Em produção desde 21/08/2026</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-files"/></svg>Setor cadastrando contratos e empresas</li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-book"/></svg>Documentação no README e no Swagger</li>
+        </ul>
+      </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">15</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">13</span></div>
 </section>
 
 <!-- ============ 16 · DIFICULDADES ============ -->
-<section class="slide" data-title="Encerramento">
-  <div class="rail"></div>
-  <header class="head"><div class="kicker">4 · Atividades realizadas</div><h2 class="title">Encerramento e implantação</h2><div class="rule"></div></header>
-  <div class="body">
-    <div class="close">
-      <div class="panel-dark deliv reveal d1">
-        <div class="kicker">Entregas</div>
-        <ul>
-          <li>Sistema em produção desde 21/08/2026</li>
-          <li>Ambientes de desenvolvimento, homologação e produção</li>
-          <li>Deploy automatizado</li>
-          <li>Documentação no README e no Swagger</li>
-          
-        </ul>
-      </div>
-      <div>
-        <div class="kicker reveal d1" style="margin-bottom:26px">Adoção pelo setor</div>
-        <div class="adopt">
-          <div class="ad reveal d2"><span>1</span><div><h3>Testes com o setor</h3><p>Cada funcionalidade testada pelo setor antes de liberar</p></div></div>
-          <div class="ad reveal d3"><span>2</span><div><h3>Entrada em operação</h3><p>Sistema liberado para o setor em 21/08/2026</p></div></div>
-          <div class="ad reveal d4"><span>3</span><div><h3>Uso no dia a dia</h3><p>Contratos e empresas sendo cadastrados no sistema</p></div></div>
-          <div class="ad reveal d5"><span>4</span><div><h3>Melhorias contínuas</h3><p>Novos pedidos do setor passam pelos três ambientes</p></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">16</span></div>
-</section>
-
-<!-- ============ 18 · RESULTADOS ============ -->
 <section class="slide" data-title="Resultados">
   <div class="rail"></div>
   <header class="head"><div class="kicker">5 · Resultados alcançados</div><h2 class="title">Resultados alcançados</h2><div class="rule"></div></header>
@@ -960,7 +913,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       </div>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">17</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">14</span></div>
 </section>
 
 <!-- ============ 19 · CONSIDERAÇÕES ============ -->
@@ -975,7 +928,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
     </div>
     <p class="cf-note reveal d4"><b>Principal dificuldade:</b> um domínio com regras administrativas e legais pouco conhecidas, superado com o apoio do setor de contratos.</p>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">18</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">15</span></div>
 </section>
 
 <!-- ============ 20 · TRABALHOS FUTUROS ============ -->
@@ -989,7 +942,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
       <p class="reveal d3">SCHWABER, Ken; SUTHERLAND, Jeff. <b>O Guia do Scrum</b>. Scrum Guides, 2020.</p>
     </div>
   </div>
-  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">19</span></div>
+  <div class="foot"><img src="assets/sigescon.png" alt="SIGESCON"><span class="pg">16</span></div>
 </section>
 
 <!-- ============ 22 · OBRIGADO ============ -->
@@ -999,10 +952,6 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
     <h2 class="reveal d1">Obrigado!</h2>
     <div class="who reveal d2">André Micael Sampaio Pinto</div>
     <div class="mail reveal d3">andremicael@gmail.com · <b>Perguntas?</b></div>
-    <div class="demo-cta reveal d4">
-      <a class="btn" href="https://desenvolve.mt.gov.br/gescon" target="_blank" rel="noopener">Abrir o SIGESCON ↗</a>
-      <span class="hint">Demonstração ao vivo</span>
-    </div>
   </div>
 </section>
 
@@ -1097,7 +1046,7 @@ table.cmp { width: 100%; border-collapse: collapse; font-size: 25px; }
   <path d="M15.232 3.36a1 1 0 0 1 1.382 -.15l.093 .083l4 4a1 1 0 0 1 -1.32 1.497l-.094 -.083l-3.226 -3.225l-4.299 5.158a1 1 0 0 1 -1.1 .303l-.115 -.049l-3.254 -1.626l-2.499 3.332a1 1 0 0 1 -1.295 .269l-.105 -.069a1 1 0 0 1 -.269 -1.295l.069 -.105l3 -4a1 1 0 0 1 1.137 -.341l.11 .047l3.291 1.645l4.494 -5.391z" /></symbol>
 </svg>
 
-<script type="application/json" id="notesData">["Apresentar-se, o orientador, o supervisor e a convidada. O tema é o SIGESCON, sistema de gestão de contratos desenvolvido na Desenvolve MT.", "A apresentação segue a estrutura pedida pela banca, em seis partes: a empresa, o objetivo, a abordagem técnica, as atividades realizadas, os resultados e as considerações finais.", "A Desenvolve MT é a agência de fomento do Estado de Mato Grosso, uma sociedade de economia mista que oferece crédito a empresas e prefeituras. O SIGESCON foi desenvolvido pela equipe de TI, que cria os sistemas internos da agência. O usuário do SIGESCON é o setor de gestão de contratos.", "Para entender o objetivo, primeiro o problema. Os contratos formalizam a compra de produtos e serviços da agência, e a gestão era feita no ContratosGov, uma solução de terceiros. Isso trazia quatro dificuldades: o custo de licença, a falta de autonomia para adaptar as regras, o risco de perder prazos de vigência e de fiscalização e a dificuldade de localizar documentos, pagamentos e responsáveis.", "A transformação proposta foi o SIGESCON, um sistema próprio que reúne três ideias: centralizar todas as informações do contrato, acompanhar a execução física e financeira e alertar os responsáveis antes que um prazo seja perdido.", "O objetivo geral foi desenvolver o SIGESCON para substituir a solução anterior por um sistema próprio, dando mais autonomia à agência. À direita, os objetivos específicos: o que o sistema precisava fazer para atender o setor de contratos. O projeto foi feito em equipe: outros desenvolvedores cuidaram de partes como relatórios e notas fiscais.", "À esquerda, os conceitos que orientaram o trabalho: a engenharia de software incremental de Pressman e Maxim, o Scrum, a separação entre interface, regras e dados e a modelagem relacional. À direita, a comparação com o ContratosGov, solução usada anteriormente e principal referência funcional. Ele atendia à gestão contratual, mas tinha custo e não permitia adaptar as regras. Essa foi a lacuna que o SIGESCON preencheu.", "O frontend foi feito com Next.js e React, e o backend com NestJS, ambos em TypeScript. Os dados ficam no PostgreSQL, acessado pelo Prisma. Cada ambiente roda em containers Docker atrás do Nginx, as credenciais ficam no Infisical e o deploy é feito pelo GitHub Actions.", "O trabalho seguiu o Scrum, com sprints de três semanas. As demandas entravam no backlog do ClickUp, eram divididas em tarefas de banco, backend e frontend e acompanhadas no quadro Kanban. Cada tarefa tinha sua branch, criada a partir da produção, e passava por desenvolvimento e homologação antes de ir para os usuários.", "O projeto começou com o kick-off no fim de janeiro de 2026. Em fevereiro e março, foram criados a base do backend, a esteira de deploy e os cadastros de apoio. Em abril, o foco foi o contrato. Em maio e junho vieram a fiscalização, o financeiro, os eventos e as notificações. Em julho e agosto, as permissões, os relatórios e a separação em três ambientes. O sistema entrou em operação em 21 de agosto.", "Na análise, os requisitos do setor de contratos viraram um backlog em sete temas: cadastros de apoio, contratos, fiscalização, financeiro, eventos, notificações e segurança. As telas foram prototipadas no Figma antes da implementação.", "O ciclo de vida do contrato no SIGESCON: cadastro, gestão, fiscalização, pagamento e eventos. Clicar em cada etapa para explicar o que acontece nela. Clicar no print para abrir o cadastro de contrato no SIGESCON e mostrar a tela ao vivo. Na gestão entram os alertas automáticos: uma rotina com node-cron roda todos os dias às 6h, verifica vigência, saldo, fiscalização e eventos e avisa gestores e fiscais ativos por e-mail e no painel, sem repetir destinatários. Na fiscalização, cada item tem competência, fiscal responsável e periodicidade; só o fiscal vinculado registra a avaliação, pelo botão Fiscalizar, e se o prazo passa ele recebe aviso por e-mail.", "O acesso é controlado por grupos de usuários, como Admin, Gestor, Fiscal do Contrato e Auditor. Cada grupo reúne as permissões de acesso às páginas e abas da sua função, e a listagem mostra só os contratos que o grupo pode ver. Quando falta permissão, a API responde com acesso negado (403). Clicar em cada grupo para mostrar o exemplo; a tabela é ilustrativa.", "A implantação do backend foi organizada em três ambientes. A cada push, o GitHub Actions identifica o ambiente pela branch e envia o código ao servidor. Lá, o processo busca as credenciais no Infisical, gera a imagem Docker, sobe o container na porta do ambiente e confere se a API respondeu. O workflow já passou de 400 execuções.", "A validação foi feita por ambiente: a equipe confere em desenvolvimento, o setor de contratos valida em homologação e só então a tarefa vai para produção. Esse retorno mudou o sistema, por exemplo na tela de eventos e no cálculo do saldo.", "No encerramento, o sistema foi para produção em 21 de agosto de 2026, com os três ambientes e o deploy automatizado. A documentação está no README e no Swagger. Hoje o setor de gestão de contratos está cadastrando os contratos e as empresas, e os ajustes seguem pelo mesmo fluxo.", "O objetivo foi alcançado na maior parte do escopo: os seis módulos principais estão entregues e em operação. Para a agência, o principal ganho é a autonomia, junto com a economia estimada de 80 mil reais por ano sem a licença do ContratosGov, os alertas automáticos, o histórico de responsáveis e o controle de acesso por grupo.", "Para concluir, o projeto permitiu aplicar em um sistema real o que foi visto em Engenharia de Software, Banco de Dados e Gerência de Projetos, do levantamento de requisitos à implantação, e mostrou como as decisões de modelagem e arquitetura pesam na manutenção. Nas competências técnicas, destaco NestJS, Prisma e PostgreSQL, React e Next.js, rotinas agendadas e e-mails, Docker e GitHub Actions, além do fluxo de branches e da revisão por pull requests. Nas comportamentais, a comunicação com a equipe e o supervisor, a organização por sprint e a adaptação às mudanças de requisitos. A principal dificuldade foi o domínio administrativo e legal, superado com o apoio do setor de contratos.", "Principais referências. A lista completa está no relatório.", "Obrigado pela atenção. Agora, a demonstração ao vivo: abrir o SIGESCON e mostrar a listagem de contratos por situação, a tela de gerenciamento do contrato com os indicadores e as abas, o cadastro em cinco etapas, a aba de fiscalizações e o financeiro. Depois, fico à disposição para perguntas. Perguntas prováveis: por que não usar uma solução pronta? Custo e falta de autonomia. Como garantem a qualidade sem testes automáticos? Validação em três ambientes e homologação com o setor."]</script>
+<script type="application/json" id="notesData">["Apresentar-se, o orientador, o supervisor e a convidada. O tema é o SIGESCON, sistema de gestão de contratos desenvolvido na Desenvolve MT.", "A apresentação segue a estrutura pedida pela banca, em seis partes: a empresa, o objetivo, a abordagem técnica, as atividades realizadas, os resultados e as considerações finais.", "A Desenvolve MT é a agência de fomento do Estado de Mato Grosso, uma sociedade de economia mista que oferece crédito a empresas e prefeituras. O SIGESCON foi desenvolvido pela equipe de TI, que cria os sistemas internos da agência. O usuário do SIGESCON é o setor de gestão de contratos.", "Para entender o objetivo, primeiro o problema. Os contratos formalizam a compra de produtos e serviços da agência, e a gestão era feita no ContratosGov, uma solução de terceiros. Isso trazia quatro dificuldades: o custo de licença, a falta de autonomia para adaptar as regras, o risco de perder prazos de vigência e de fiscalização e a dificuldade de localizar documentos, pagamentos e responsáveis.", "A proposta foi o SIGESCON, um sistema próprio para centralizar as informações do contrato, acompanhar a execução e alertar os responsáveis antes que um prazo seja perdido. O objetivo geral foi desenvolver o SIGESCON para substituir a solução anterior por um sistema próprio, dando mais autonomia à agência. À direita, os objetivos específicos: o que o sistema precisava fazer para atender o setor de contratos. O projeto foi feito em equipe: outros desenvolvedores cuidaram de partes como relatórios e notas fiscais.", "À esquerda, os conceitos que orientaram o trabalho: a engenharia de software incremental de Pressman e Maxim, o Scrum, a separação entre interface, regras e dados e a modelagem relacional. À direita, a comparação com o ContratosGov, solução usada anteriormente e principal referência funcional. Ele atendia à gestão contratual, mas tinha custo e não permitia adaptar as regras. Essa foi a lacuna que o SIGESCON preencheu.", "O frontend foi feito com Next.js e React, e o backend com NestJS, ambos em TypeScript. Os dados ficam no PostgreSQL, acessado pelo Prisma. Cada ambiente roda em containers Docker atrás do Nginx, as credenciais ficam no Infisical e o deploy é feito pelo GitHub Actions.", "O trabalho seguiu o Scrum, com sprints de três semanas. As demandas entravam no backlog do ClickUp, eram divididas em tarefas de banco, backend e frontend e acompanhadas no quadro Kanban. Cada tarefa tinha sua branch, criada a partir da produção, e passava por desenvolvimento e homologação antes de ir para os usuários.", "O projeto começou com o kick-off no fim de janeiro de 2026. Em fevereiro e março, foram criados a base do backend, a esteira de deploy e os cadastros de apoio. Em abril, o foco foi o contrato. Em maio e junho vieram a fiscalização, o financeiro, os eventos e as notificações. Em julho e agosto, as permissões, os relatórios e a separação em três ambientes. O sistema entrou em operação em 21 de agosto.", "Na análise, os requisitos do setor de contratos viraram um backlog em sete temas: cadastros de apoio, contratos, fiscalização, financeiro, eventos, notificações e segurança. As telas foram prototipadas no Figma antes da implementação.", "O ciclo de vida do contrato no SIGESCON: cadastro, gestão, fiscalização, pagamento e eventos. Clicar em cada etapa para explicar o que acontece nela. Clicar no print para abrir o cadastro de contrato no SIGESCON e mostrar a tela ao vivo. Na gestão entram os alertas automáticos: uma rotina com node-cron roda todos os dias às 6h, verifica vigência, saldo, fiscalização e eventos e avisa gestores e fiscais ativos por e-mail e no painel, sem repetir destinatários. Na fiscalização, cada item tem competência, fiscal responsável e periodicidade; só o fiscal vinculado registra a avaliação, pelo botão Fiscalizar, e se o prazo passa ele recebe aviso por e-mail. Aqui é a demonstração ao vivo: clicar no print para abrir o SIGESCON e percorrer as telas de cada etapa.", "A implantação do backend foi organizada em três ambientes. A cada push, o GitHub Actions identifica o ambiente pela branch e envia o código ao servidor. Lá, o processo busca as credenciais no Infisical, gera a imagem Docker, sobe o container na porta do ambiente e confere se a API respondeu. O workflow já passou de 400 execuções.", "A validação foi feita por ambiente: a equipe confere em desenvolvimento, o setor de contratos valida em homologação e só então a tarefa vai para produção. Esse retorno mudou o sistema, por exemplo na tela de eventos e no cálculo do saldo. O sistema está em produção desde 21 de agosto de 2026; hoje o setor está cadastrando contratos e empresas, a documentação está no README e no Swagger, e os novos pedidos seguem pelo mesmo fluxo.", "O objetivo foi alcançado na maior parte do escopo: os seis módulos principais estão entregues e em operação. Para a agência, o principal ganho é a autonomia, junto com a economia estimada de 80 mil reais por ano sem a licença do ContratosGov, os alertas automáticos, o histórico de responsáveis e o controle de acesso por grupo.", "Para concluir, o projeto permitiu aplicar em um sistema real o que foi visto em Engenharia de Software, Banco de Dados e Gerência de Projetos, do levantamento de requisitos à implantação, e mostrou como as decisões de modelagem e arquitetura pesam na manutenção. Nas competências técnicas, destaco NestJS, Prisma e PostgreSQL, React e Next.js, rotinas agendadas e e-mails, Docker e GitHub Actions, além do fluxo de branches e da revisão por pull requests. Nas comportamentais, a comunicação com a equipe e o supervisor, a organização por sprint e a adaptação às mudanças de requisitos. A principal dificuldade foi o domínio administrativo e legal, superado com o apoio do setor de contratos.", "Principais referências. A lista completa está no relatório.", "Obrigado pela atenção. Fico à disposição para perguntas. Perguntas prováveis: por que não usar uma solução pronta? Custo e falta de autonomia. Como garantem a qualidade sem testes automáticos? Validação em três ambientes e homologação com o setor."]</script>
 <script>
 /* ===========================================
    SLIDE PRESENTATION CONTROLLER
@@ -1261,6 +1210,7 @@ lb.addEventListener('click', (e) => e.stopPropagation());
   document.querySelector('#carousel .next').onclick = (e) => { e.stopPropagation(); go(cur() + 1); };
   // 1º item: carrossel em tela cheia; Esc sai (nativo)
   const car = document.getElementById('carousel'), fs = () => document.fullscreenElement === car;
+  document.getElementById('carClose').addEventListener('click', (e) => { e.stopPropagation(); if (fs()) document.exitFullscreen(); });
   document.getElementById('carFull').addEventListener('click', (e) => { e.stopPropagation(); if (!fs()) car.requestFullscreen().then(() => go(0)).catch(() => {}); });
   // em tela cheia, setas e roda mexem só no carrossel, não nos slides
   window.addEventListener('keydown', (e) => { if (!fs()) return; e.stopImmediatePropagation(); if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') go(cur() + 1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(cur() - 1); }, true);
@@ -1277,7 +1227,6 @@ function pickGroup(container, items, cls = 'on', onPick) {
   items.forEach((el, i) => el.addEventListener('click', () => { items.forEach((x) => x.classList.remove(cls)); el.classList.add(cls); onPick && onPick(i); }));
 }
 pickGroup(null, [...document.querySelectorAll('#problems .problem')]);
-pickGroup(null, [...document.querySelectorAll('#pillars .pillar')]);
 
 /* === 07: comparison focus toggle === */
 const cmp = document.getElementById('cmp');
@@ -1297,8 +1246,8 @@ function countUp(el, to, ms = 1100) {
   const tick = (t) => { const p = Math.min(1, (t - t0) / ms); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
-deck.on(7, () => document.querySelectorAll('[data-count]').forEach((el) => countUp(el, +el.dataset.count)));
-deck.on(16, () => countUp(document.getElementById('moneyCount'), 80, 1400));
+deck.on(6, () => document.querySelectorAll('[data-count]').forEach((el) => countUp(el, +el.dataset.count)));
+deck.on(13, () => countUp(document.getElementById('moneyCount'), 80, 1400));
 
 /* === 09: Scrum steps === */
 const chevs = [...document.querySelectorAll('#chevs .chev')], chevD = [...document.querySelectorAll('#chevDesc div')];
@@ -1311,7 +1260,7 @@ function setTimeline(i) {
   const a = ms[0].offsetTop + 48, b = ms[i].offsetTop + 48; fill.style.height = `${b - a}px`;
 }
 ms.forEach((m, i) => m.addEventListener('click', () => setTimeline(i)));
-deck.on(9, () => { setTimeline(0); let i = 0; clearInterval(window.__tl); window.__tl = setInterval(() => { i++; if (i >= ms.length || deck.current !== 9) return clearInterval(window.__tl); setTimeline(i); }, 450); });
+deck.on(8, () => { setTimeline(0); let i = 0; clearInterval(window.__tl); window.__tl = setInterval(() => { i++; if (i >= ms.length || deck.current !== 8) return clearInterval(window.__tl); setTimeline(i); }, 450); });
 
 /* === 12: contract lifecycle (click a stage) === */
 const LC = [
@@ -1333,25 +1282,6 @@ function lcShow(i, mark = true) {
 }
 lcEls.forEach((el, i) => el.addEventListener('click', (e) => { e.stopPropagation(); lcShow(i); }));
 lcShow(0, false);
-
-/* === 14: profiles and permissions (illustrative) === */
-const PM_TABS = ['Cadastro', 'Anexos', 'Eventos', 'Licitação', 'Gestão', 'Fiscalizações', 'Financeiro', 'Anotações', 'Relatórios'];
-// e = edita, v = só visualiza, b = sem acesso (na ordem de PM_TABS) · exemplo ilustrativo
-const PM = [
-  ['Admin', 'Administração do sistema', 'eeeeeeeee'],
-  ['Gestor', 'Responsável pelo contrato', 'eeeeevevv'],
-  ['Fiscal do Contrato', 'Avaliações do contrato', 'vvvvvevev'],
-  ['Auditor', 'Consulta e conferência', 'vvvvvvvvv'],
-];
-const PM_LBL = { e: 'edita', v: 'visualiza', b: 'sem acesso' };
-const pmRoles = document.getElementById('pmRoles');
-function pmShow(i) {
-  [...pmRoles.children].forEach((b, k) => b.classList.toggle('on', k === i));
-  document.getElementById('pmTitle').textContent = PM[i][0];
-  document.getElementById('pmGrid').innerHTML = PM_TABS.map((t, k) => { const c = PM[i][2][k]; return `<div class="${c}">${t}<small>${PM_LBL[c]}</small></div>`; }).join('');
-}
-PM.forEach(([n, d], i) => { const b = document.createElement('button'); b.innerHTML = `${n}<small>${d}</small>`; b.onclick = (e) => { e.stopPropagation(); pmShow(i); }; pmRoles.appendChild(b); });
-pmShow(1);
 
 /* === 14: deploy pipeline simulation === */
 const pSteps = [...document.querySelectorAll('#pipe .pstep')], dLog = document.getElementById('dLog'), dRun = document.getElementById('dRun');
